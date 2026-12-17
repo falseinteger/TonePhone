@@ -9,6 +9,7 @@ import SwiftUI
 
 /// Telephone keypad with round keys, laid out like the Phone app.
 struct KeypadView: View {
+    var useKeyboardShortcuts = true
     let onKey: (String) -> Void
 
     private static let rows = [
@@ -44,6 +45,9 @@ struct KeypadView: View {
                             .contentShape(Circle())
                         }
                         .buttonStyle(KeypadButtonStyle())
+                        .keyboardShortcut(useKeyboardShortcuts
+                            ? KeyboardShortcut(KeyEquivalent(Character(key)), modifiers: [])
+                            : nil)
                         .accessibilityLabel(Self.accessibilityName(for: key))
                     }
                 }
@@ -110,7 +114,8 @@ struct DialKeypadPopover: View {
                 .help("Delete")
             }
 
-            KeypadView { key in
+            // Let the number field handle typing and cursor position.
+            KeypadView(useKeyboardShortcuts: false) { key in
                 input.append(key)
             }
 
