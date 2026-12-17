@@ -21,7 +21,8 @@ macOS is the primary platform. The C bridge and core libraries also build for iO
 
 ## Features
 
-- **Calls:** a separate call window like the Phone app; make, accept, decline, hold, mute, keypad tones (RFC 2833, SIP INFO or automatic); call waiting with Hold & Accept, End & Accept and Swap; a lock shows when the audio is encrypted
+- **Calls:** make, accept, decline, hold and mute calls in a separate window. Call waiting supports Hold & Accept, End & Accept and Swap. A lock shows when the audio is encrypted.
+- **Keypad tones:** choose RTP events (default), SIP INFO, in-band audio or automatic selection in Settings › Advanced › Keypad tones, or override the choice per account. In-band tones reach the other party even when your microphone is muted. Use G.711 if the receiving system has trouble recognizing them.
 - **Voicemail:** voicemail number per account, new-message count in the toolbar and on the Dock icon
 - **Incoming calls:** call window with Return to accept and Esc to decline; when TonePhone is in the background, a notification with Accept and Decline and a bouncing Dock icon (it never steals focus)
 - **Accounts:** UDP, TCP or TLS with certificate verification (system certificates plus your provider's own CA), custom port, authentication username, outbound proxy, registration interval, SRTP / DTLS-SRTP call encryption, audio codecs and their order (Opus, G.711), STUN/ICE, per-account overrides; clear connection errors ("The username or password is incorrect.")
