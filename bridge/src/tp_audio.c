@@ -1030,6 +1030,7 @@ tp_error_t tp_audio_init(void)
     }
 #endif
 
+    aufilt_register(baresip_aufiltl(), &tp_inband_filter);
     g_audio.initialized = true;
     info("tp_audio: initialized\n");
 
@@ -1041,6 +1042,8 @@ void tp_audio_close(void)
     if (!g_audio.initialized) {
         return;
     }
+
+    aufilt_unregister(&tp_inband_filter);
 
 #if defined(__APPLE__)
     /* Remove device change listener */

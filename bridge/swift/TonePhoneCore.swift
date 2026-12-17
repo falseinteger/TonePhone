@@ -397,7 +397,7 @@ public struct AccountConfiguration: Sendable {
     public var mediaNAT: String?
     /// `srtp`, `srtp-mand` or `dtls_srtp`.
     public var mediaEncryption: String?
-    /// `rtpevent`, `info` or `auto`.
+    /// `rtpevent`, `info`, `inband` or `auto`.
     public var dtmfMode: String?
     /// Codecs to offer, in order, e.g. `opus/48000/2,PCMU/8000/1`. Nil offers all.
     public var audioCodecs: String?

@@ -15,12 +15,14 @@ import SwiftUI
 enum DTMFMode: String, Codable, CaseIterable {
     case rfc2833 = "rfc2833"
     case sipInfo = "info"
+    case inBand = "inband"
     case automatic = "auto"
 
     var displayName: String {
         switch self {
         case .rfc2833: return "RTP Events (RFC 2833)"
         case .sipInfo: return "SIP INFO"
+        case .inBand: return "In-Band (Call Audio)"
         case .automatic: return "Automatic"
         }
     }
@@ -29,6 +31,7 @@ enum DTMFMode: String, Codable, CaseIterable {
         switch self {
         case .rfc2833: return "Send keypad tones as RTP events. Works with most providers."
         case .sipInfo: return "Send keypad tones as SIP INFO messages."
+        case .inBand: return "Send audible tones in the call audio, even when your microphone is muted. For best results, use G.711."
         case .automatic: return "Use RTP events when the other side supports them, otherwise SIP INFO."
         }
     }
@@ -37,6 +40,7 @@ enum DTMFMode: String, Codable, CaseIterable {
         switch self {
         case .rfc2833: return "rtpevent"
         case .sipInfo: return "info"
+        case .inBand: return "inband"
         case .automatic: return "auto"
         }
     }

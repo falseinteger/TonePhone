@@ -179,7 +179,11 @@ static int build_aor(char *buf, size_t sz, const tp_account_config_t *config)
     if (config->media_encryption && config->media_encryption[0] != '\0')
         err |= aor_append(buf, sz, &len, ";mediaenc=%s", config->media_encryption);
 
-    if (config->dtmf_mode && config->dtmf_mode[0] != '\0')
+    /* baresip treats unknown dtmfmode values as RTP events. Keep the
+     * in-band selection in the account's application data instead. */
+    if (str_cmp(config->dtmf_mode, "inband") == 0)
+        err |= aor_append(buf, sz, &len, ";extra=" TP_INBAND_DTMF);
+    else if (config->dtmf_mode && config->dtmf_mode[0] != '\0')
         err |= aor_append(buf, sz, &len, ";dtmfmode=%s", config->dtmf_mode);
 
     if (config->nat_pinhole)

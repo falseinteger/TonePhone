@@ -241,6 +241,20 @@ To keep test accounts away from your own, launch the built binary with `HOME` an
 
 ---
 
+### Test In-Band DTMF
+
+After building the core libraries, run this offline check from the repository root.
+It decodes the keypad tones after G.711 A-law and µ-law round trips and checks
+that a separate stereo call keeps its own queue.
+
+```bash
+clang -std=c11 -Wall -Wextra -Werror -Ibridge/include -Ibridge/src \
+    -Ioutput/macos-fat/include -Ioutput/macos-fat/include/re \
+    bridge/src/tp_inband.c bridge/tests/test_inband.c \
+    -Loutput/macos-fat/lib -lre -o build/test_inband
+build/test_inband
+```
+
 ## Common Issues
 
 ### "openssl/ssl.h not found"

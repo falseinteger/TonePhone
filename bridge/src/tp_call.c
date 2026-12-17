@@ -365,13 +365,18 @@ static tp_error_t call_send_dtmf_locked(tp_call_id_t id, const char *digits)
     call = entry->call;
     pthread_mutex_unlock(&g_mutex);
 
-    info("tp_call: sending DTMF '%s' on call %u\n", digits, id);
+    if (str_cmp(account_extra(call_account(call)), TP_INBAND_DTMF) == 0) {
+        if (call_state(call) != CALL_STATE_ESTABLISHED || call_is_onhold(call))
+            return TP_ERR_MEDIA_FAILED;
 
-    /* Send each digit */
+        return tp_inband_send(call_audio(call), digits);
+    }
+
+    /* Leave RTP events, SIP INFO and automatic selection to baresip. */
     for (const char *p = digits; *p; p++) {
         err = call_send_digit(call, *p);
         if (err) {
-            warning("tp_call: send_digit '%c' failed: %m\n", *p, err);
+            warning("tp_call: send_digit failed: %m\n", err);
             return TP_ERR_INTERNAL;
         }
     }

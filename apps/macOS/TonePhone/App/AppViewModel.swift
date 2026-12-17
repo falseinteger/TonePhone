@@ -303,6 +303,18 @@ final class AppViewModel: ObservableObject {
             }
             .store(in: &cancellables)
 
+        // The engine reads the keypad mode when the account is created.
+        SettingsStore.shared.$dtmfMode
+            .removeDuplicates()
+            .dropFirst()
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                guard let self, let account = self.activeAccount ?? self.connectingAccount,
+                      account.dtmfModeOverride == nil else { return }
+                self.reregisterAccount(id: account.id)
+            }
+            .store(in: &cancellables)
+
         // Network addresses change across sleep; refresh the registration on wake
         NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didWakeNotification)
             .sink { [weak self] _ in
@@ -1186,9 +1198,15 @@ final class AppViewModel: ObservableObject {
 
     /// Sends DTMF digits during the current call.
     /// - Parameter digit: The DTMF digit to send.
-    func sendDTMF(_ digit: String) {
-        guard let callID = activeCallID else { return }
-        try? TonePhoneCore.shared.sendDTMF(callID, digits: digit)
+    func sendDTMF(_ digit: String) -> Bool {
+        guard let callID = activeCallID else { return false }
+        do {
+            try TonePhoneCore.shared.sendDTMF(callID, digits: digit)
+            return true
+        } catch {
+            errorMessage = "The keypad tone couldn’t be sent. Check that the call is connected and try again."
+            return false
+        }
     }
 
     /// Sets the target call for actions without navigating.

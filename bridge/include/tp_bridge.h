@@ -17,6 +17,7 @@
 #define TP_BRIDGE_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
@@ -84,7 +85,7 @@ typedef struct {
     const char *stun_server;      /**< STUN server (optional, e.g., "stun:stun.l.google.com:19302") */
     const char *medianat;         /**< NAT traversal method (optional, e.g., "ice", "stun") */
     const char *media_encryption; /**< Media encryption (optional): "srtp", "srtp-mand", "dtls_srtp" */
-    const char *dtmf_mode;        /**< DTMF mode (optional): "rtpevent", "info", "auto" */
+    const char *dtmf_mode;        /**< DTMF mode (optional): "rtpevent", "info", "inband", "auto" */
     const char *audio_codecs;     /**< Offered codecs in order (optional, e.g. "opus/48000/2,PCMU/8000/1"); NULL = all */
     uint32_t reg_interval;        /**< Registration interval in seconds (0 = 3600) */
     bool nat_pinhole;             /**< Enable NAT pinhole keep-alive (recommended for NAT) */
@@ -360,6 +361,10 @@ tp_error_t tp_call_mute(tp_call_id_t id, bool mute);
 
 /**
  * @brief Send DTMF tones
+ *
+ * In-band mode queues up to 32 digits per connected call. Each digit
+ * replaces microphone audio with 100 ms of tone and 100 ms of silence.
+ *
  * @param id Call ID
  * @param digits DTMF digits to send (0-9, *, #, A-D)
  * @return TP_OK on success, error code otherwise

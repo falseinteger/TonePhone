@@ -330,11 +330,13 @@ struct InCallView: View {
             .help("Keypad (⌘K)")
             .popover(isPresented: $showKeypad, arrowEdge: .bottom) {
                 KeypadView { key in
-                    dtmfHistory.append(key)
-                    viewModel.sendDTMF(key)
+                    if viewModel.sendDTMF(key) {
+                        dtmfHistory.append(key)
+                    }
                 }
                 .padding(20)
             }
+            .disabled(viewModel.callState != .established)
 
             AudioDeviceMenu(viewModel: viewModel)
 

@@ -65,6 +65,9 @@ void tp_events_close(void);
 /* Forward declaration of baresip types */
 struct ua;
 
+/* Local account metadata for the mode handled by our audio filter. */
+#define TP_INBAND_DTMF "tp-inband-dtmf"
+
 /**
  * @brief Look up account ID by UA pointer
  * @param ua The UA pointer from baresip
@@ -117,6 +120,11 @@ void tp_call_log_summary(const struct call *call);
 /* =============================================================================
  * Audio Device Functions (from tp_audio.c)
  * ============================================================================= */
+
+struct audio;
+struct aufilt;
+extern struct aufilt tp_inband_filter;
+tp_error_t tp_inband_send(const struct audio *audio, const char *digits);
 
 /**
  * @brief Initialize the audio device subsystem
